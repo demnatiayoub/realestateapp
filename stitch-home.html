@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="light scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a3b5b",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#13191f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>EstateHub | Find Your Dream Home</title>
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-on-scroll {
+        opacity: 0;
+    }
+    .animate-on-scroll.visible {
+        animation: fadeInUp 0.8s ease forwards;
+    }
+</style></head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-2">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">domain</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-primary">EstateHub</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Buy</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Rent</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Sell</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Agents</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block text-sm font-semibold px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Log In</button>
+<button class="bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity">Get Started</button>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative py-12 lg:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="Modern luxury house exterior with sunset lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGcDlcszztbOohIIjZxLkGOhKhLN-n0_omkF12ML2NeOwAJa2KeLoM6eD36YasKxzwVbxdUpW8pkL7pIKrwJrBJsAU-Tv_c6zznmr-6JewnlNgaXYp1fbImFQWIC9MzkMBie86P36qJwsxZGbjIeFdxaYqgTJqY85fOnGl8Y7jl1_Y3SfJGeDjDFZdiPd9HhitDthc0fMRhft1hYh8Omx-pa9b3vr8oLjw1znXND1er409KzdY89nX1O7CFqFG_Ao6nz0mle86cfg')"></div>
+<div class="absolute inset-0 bg-slate-900/40"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto text-center space-y-8">
+<div class="space-y-4">
+<h1 class="text-4xl md:text-6xl font-black text-white leading-tight">Find Your Dream Home</h1>
+<p class="text-lg md:text-xl text-slate-100 max-w-2xl mx-auto">Search across thousands of verified listings in your favorite cities.</p>
+</div>
+<!-- Search Interface -->
+<div class="bg-white dark:bg-slate-900 p-2 rounded-2xl shadow-2xl">
+<div class="flex flex-wrap border-b border-slate-100 dark:border-slate-800 mb-2">
+<button class="px-6 py-3 text-sm font-bold border-b-2 border-primary text-primary">Buy</button>
+<button class="px-6 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-primary transition-colors">Rent</button>
+<button class="px-6 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-primary transition-colors">New Projects</button>
+</div>
+<div class="p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+<div class="md:col-span-4 space-y-1 text-left">
+<label class="text-xs font-bold uppercase text-slate-400 ml-1">Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary" placeholder="Enter city or ZIP" type="text"/>
+</div>
+</div>
+<div class="md:col-span-2 space-y-1 text-left">
+<label class="text-xs font-bold uppercase text-slate-400 ml-1">Type</label>
+<select class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary">
+<option>House</option>
+<option>Apartment</option>
+<option>Villa</option>
+</select>
+</div>
+<div class="md:col-span-3 space-y-1 text-left">
+<label class="text-xs font-bold uppercase text-slate-400 ml-1">Price Range</label>
+<select class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary">
+<option>$200k - $500k</option>
+<option>$500k - $1M</option>
+<option>$1M+</option>
+</select>
+</div>
+<div class="md:col-span-3">
+<button class="w-full h-[52px] bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">search</span>
+                                Search Properties
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Property Categories -->
+<section class="py-16 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+<a class="group flex flex-col items-center p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary hover:shadow-xl transition-all duration-300 text-center" href="#">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 group-hover:scale-110 transition-transform">apartment</span>
+<span class="font-bold">Apartments</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary hover:shadow-xl transition-all duration-300 text-center" href="#">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 group-hover:scale-110 transition-transform">holiday_village</span>
+<span class="font-bold">Villas</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary hover:shadow-xl transition-all duration-300 text-center" href="#">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 group-hover:scale-110 transition-transform">home</span>
+<span class="font-bold">Houses</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary hover:shadow-xl transition-all duration-300 text-center" href="#">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 group-hover:scale-110 transition-transform">business_center</span>
+<span class="font-bold">Offices</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary hover:shadow-xl transition-all duration-300 text-center" href="#">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 group-hover:scale-110 transition-transform">store</span>
+<span class="font-bold">Shops</span>
+</a>
+<a class="group flex flex-col items-center p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary hover:shadow-xl transition-all duration-300 text-center" href="#">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 group-hover:scale-110 transition-transform">landscape</span>
+<span class="font-bold">Land</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Featured Properties -->
+<section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-end justify-between mb-10">
+<div class="space-y-2">
+<h2 class="text-3xl font-bold tracking-tight">Featured Properties</h2>
+<p class="text-slate-500">Handpicked luxury homes for you.</p>
+</div>
+<a class="text-primary font-bold flex items-center gap-1 hover:underline" href="#">
+                    View all <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Property Card 1 -->
+<div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800 hover:shadow-2xl">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Modern villa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern minimalist villa with large pool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAz6yOF2xFw3m2Of9zi3sF-36urE5SQe2vvHu-mKcmFFGCWCxoJoKVxqh1QTCCMdU1VtwAYKi91kWV-l9Kt_P-Dn2mxQ5xIwDDR_PfcOpmOw0S61V-epoYMQlS3-C4pGSSO5us6JD8sad2E8P8eh7K1Q3aUbs7ECmsOGo2mgynUskrzFiZfodOZt2lLkJ4UrHTtg3LXhMtLbR9PkP_pWXrUlgXC_fQsXDM4VQgBSak9hod7WsEvWcEId0IjTFGekF1leoeGh6-wrY"/>
+<div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">FOR SALE</div>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-md text-white p-2 rounded-full hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold">Horizon Peak Villa</h3>
+<span class="text-xl font-black text-primary">$1,250,000</span>
+</div>
+<p class="text-slate-500 flex items-center gap-1 text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> 742 Evergreen Terrace, Beverly Hills
+                        </p>
+<div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">bed</span>
+<span class="text-sm font-semibold">4 Beds</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">bathtub</span>
+<span class="text-sm font-semibold">3 Baths</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">square_foot</span>
+<span class="text-sm font-semibold">3,200 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800 hover:shadow-2xl">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Beach house" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Luxurious beachfront estate with palm trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7Wb-hKsXAr-fxuHJVlPKhCyFluATwTFq5FYEV31ZuWff_lckQZMthS4NIyrGRn7EoQTHSlyf2mrlkSnHgaXVm8rxSX9QAJtYsD0pV2f6QXHrCdTB1SlrTcX6QHLjMYZMcq95QShgAoRN-xDruUkrX2Sr-YBwRgHvS2xEDIukkOHfGtSkviKfagKk051AlnI_o-dsVprudYX1_mQY5gYskKnbrfG_0Hmsg-tZyAmUMJJ0V1dOJhoTJtnxrQUL-N6NNMBE2aTLvCi4"/>
+<div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">FOR SALE</div>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-md text-white p-2 rounded-full hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold">Azure Bay Mansion</h3>
+<span class="text-xl font-black text-primary">$4,890,000</span>
+</div>
+<p class="text-slate-500 flex items-center gap-1 text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> 101 Ocean Drive, Malibu
+                        </p>
+<div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">bed</span>
+<span class="text-sm font-semibold">6 Beds</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">bathtub</span>
+<span class="text-sm font-semibold">5 Baths</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">square_foot</span>
+<span class="text-sm font-semibold">5,450 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Property Card 3 -->
+<div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800 hover:shadow-2xl">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Suburban home" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Charming family house with green lawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXXxljhpfyxTEjRF_Vp74oVwAo-di_SZv4vAE_0ycK5YZIZbGrPSYjsqTZ5wvJFt87oPFnX8dbsRjoe7omH9lRMfN6lbN2_HHlS8zzWKmzMQi3uMdxLVWnAqqsgLNfJk6ouGzEJYYtQ5SddNlYdtXpBkRgZH78y_bCswQXCkyUW1Jl3RQWVxQ5CRKdmJ0TpTEkiELu37I8ZkblYW7L1RIQ6gXs9xABEhT0XMFNdIOvDEqoI8vSozNOphKR_LQnbeQRocs71-YSazs"/>
+<div class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">NEW LISTING</div>
+<button class="absolute top-4 right-4 bg-white/20 backdrop-blur-md text-white p-2 rounded-full hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<h3 class="text-xl font-bold">Oakwood Family Home</h3>
+<span class="text-xl font-black text-primary">$850,000</span>
+</div>
+<p class="text-slate-500 flex items-center gap-1 text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> 23 Maple St, Seattle
+                        </p>
+<div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">bed</span>
+<span class="text-sm font-semibold">3 Beds</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">bathtub</span>
+<span class="text-sm font-semibold">2 Baths</span>
+</div>
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">square_foot</span>
+<span class="text-sm font-semibold">2,100 sqft</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Featured Agents -->
+<section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-end justify-between mb-12">
+<div class="space-y-2">
+<h2 class="text-3xl font-bold tracking-tight">Featured Agents</h2>
+<p class="text-slate-500">Connect with our top-performing experts.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:shadow-xl transition-all text-center">
+<div class="size-24 rounded-full mx-auto mb-4 bg-slate-200 bg-cover bg-center ring-4 ring-slate-50" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0ssg98gLogwNJD7hsIinGyNaHLeeJAHMLm2Bn1TCUg2ViXegUPt6PMYzh5EjKb5N9Hv-v4tGkpB3SUXogpBgsNAOQySX_J1kqfMuyxoiYMbYCnUiBj609fYUtZMqttsDaa7WsMh5Sy-ta4qu09lqtNCyoDAGPbNyCIHfGSSc05cmETBWgZem0qGh6DQqbDBLLptdn2aRVWVy6sBAM_mAS5F00bx1Oh3kTd7zBMTWcsz1SX5x6koG8EdWpHWhtAOUHcf_Jc-OgoYc')"></div>
+<h4 class="font-bold text-lg">Sarah Johnson</h4>
+<p class="text-sm text-slate-500 mb-6">42 Listings</p>
+<button class="w-full py-2.5 rounded-xl border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all">View Profile</button>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:shadow-xl transition-all text-center">
+<div class="size-24 rounded-full mx-auto mb-4 bg-slate-200 bg-cover bg-center ring-4 ring-slate-50" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0ssg98gLogwNJD7hsIinGyNaHLeeJAHMLm2Bn1TCUg2ViXegUPt6PMYzh5EjKb5N9Hv-v4tGkpB3SUXogpBgsNAOQySX_J1kqfMuyxoiYMbYCnUiBj609fYUtZMqttsDaa7WsMh5Sy-ta4qu09lqtNCyoDAGPbNyCIHfGSSc05cmETBWgZem0qGh6DQqbDBLLptdn2aRVWVy6sBAM_mAS5F00bx1Oh3kTd7zBMTWcsz1SX5x6koG8EdWpHWhtAOUHcf_Jc-OgoYc')"></div>
+<h4 class="font-bold text-lg">Michael Chen</h4>
+<p class="text-sm text-slate-500 mb-6">38 Listings</p>
+<button class="w-full py-2.5 rounded-xl border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all">View Profile</button>
+</div>
+<!-- Additional agents can be added here -->
+</div>
+</section>
+<!-- Popular Cities -->
+<section class="py-16 bg-slate-100 dark:bg-slate-950/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 space-y-2">
+<h2 class="text-3xl font-bold">Discover Popular Cities</h2>
+<p class="text-slate-500">Explore homes in the most sought-after locations.</p>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+<img alt="New York" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="New York City skyline with Brooklyn Bridge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhakZtHkE5SvBrQdmNakgOWubUpvSYaNuCPKr-AF_oXQwAvFI5f9BqbACSo-_6YySJD0wLRwbGRdCovyRqMe2AwFeqe8hXIRvr4DSdOgzBxOY5ohmhSgwv68mhN16eZIh7x0Vl8laoPfISESDrPfOw32VWO7gMRB6kqgOmVpsEZxr2Z2Vagr2u1ZzZ5f3WBnC_cuc1j66QU6EkXcGo4O4DPmglEOi-D1mEUqJA1Kc7RVfrxhSYDfW3PVTTLjpxMEMbwtHT50mMv9Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h4 class="text-xl font-bold">New York</h4>
+<p class="text-xs text-slate-300">1,240 Properties</p>
+</div>
+</div>
+<div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+<img alt="Chicago" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Chicago skyline at dusk over water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdNPY_u61ajNsSzPgdKGWH2MlvGz9rHTiUlRN-W-QeDKQR-iow_zLqr64WaQPkyw2orBfdKa3uNcGkyUUnaGbuUaUClxkzvU3pLHCXr21IR2Xg3on0zUu2l-OFCnscS-cNXi5auQBClQheK5VVYdB_HcyOXvJC_X4yewE7O6Lp_cwsDXKRPDVIVuec7Sm8-Gr68q2CbvEi2B5EayT6S3SfAfbgZS8ZxQJ9FB8RpWZktTZvuJuG0b5EODPjXRgee5_HGom45Z8peQc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h4 class="text-xl font-bold">Chicago</h4>
+<p class="text-xs text-slate-300">890 Properties</p>
+</div>
+</div>
+<div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+<img alt="Los Angeles" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Los Angeles palm trees and distant hills" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMtoz3mHJcdVkPcNSjUe9QN-znCwOLEXks0L4kbo0_ELaegp5AmeQhQ_RaKeGt2YsdesSL75U4FSgr_930SUj_v0oyH9B5-yd79ptOqM2VDgSolObfNGttE5XtvazSm_3rXNP6Ndo-5UB-jC1bwn9wu5rX1sQyz-vT9WLP9vOm5tiyuIaKaIWaD661n8M7EiIyAoaILy75T3VxpUS8eTLj-CNl02HHXEOI0KSYnV5H-Y-q2Knk2MXYXwKxCvS4vTxFNd9tKdT-o-A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h4 class="text-xl font-bold">Los Angeles</h4>
+<p class="text-xs text-slate-300">2,105 Properties</p>
+</div>
+</div>
+<div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+<img alt="Miami" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Miami beach city landscape with ocean" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc419FnHXM38ukI5BzIv6dM9FML3frjBkbYEJqhkSTnZWD6A83tIZXypl-8q6Rbj_CHhdKlIzF3xZtaJ9sIyETmI4rqGDsNKdnx7JU7dY4gNTV7ETm1rH9uvnxjjNIc_we-UMWr8b8aPYOFle06TzaqZoBAlG-k2Dq9mpGo2dtAbOOJ_GP0vysZUuqWgxeK7ds9aCV0DaKWW6yKshTwKjlHOHYzcBm769cInqRehlpVObBjdhmOlMzKUTfu-pZOjPlQgYRc6D69Ck"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h4 class="text-xl font-bold">Miami</h4>
+<p class="text-xs text-slate-300">650 Properties</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Agent CTA Section -->
+<!-- Testimonials Section -->
+<section class="py-20 bg-slate-50 dark:bg-slate-900/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-bold mb-4">Client Experiences</h2>
+<p class="text-slate-500">What our happy homeowners are saying.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400 italic">"Finding our home through EstateHub was the smoothest experience we've ever had. Professional and transparent."</p>
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-sm">David Miller</p>
+<p class="text-xs text-slate-400">Homeowner in Austin</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400 italic">"The platform is incredibly user-friendly. I was able to find a luxury apartment that fit my budget perfectly."</p>
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-sm">Emma Thompson</p>
+<p class="text-xs text-slate-400">Renter in Chicago</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400 italic">"EstateHub agents are true professionals. They helped me sell my villa in record time! Highly recommend."</p>
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-sm">Robert Garcia</p>
+<p class="text-xs text-slate-400">Seller in Miami</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-primary rounded-3xl p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-12 overflow-hidden relative">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+<div class="flex-1 space-y-6 text-center lg:text-left z-10">
+<h2 class="text-3xl lg:text-5xl font-black text-white">Ready to Sell or Rent Your Property?</h2>
+<p class="text-slate-300 text-lg">Join thousands of property owners who trust EstateHub for the best value and fastest results.</p>
+<div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+<button class="bg-white text-primary px-8 py-4 rounded-xl font-bold hover:bg-slate-100 transition-colors">List Your Property</button>
+<button class="bg-primary border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-colors">Talk to an Agent</button>
+</div>
+</div>
+<div class="flex-1 relative z-10">
+<div class="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-white/20 space-y-6">
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-full bg-cover bg-center border-2 border-white" data-alt="Professional real estate agent portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0ssg98gLogwNJD7hsIinGyNaHLeeJAHMLm2Bn1TCUg2ViXegUPt6PMYzh5EjKb5N9Hv-v4tGkpB3SUXogpBgsNAOQySX_J1kqfMuyxoiYMbYCnUiBj609fYUtZMqttsDaa7WsMh5Sy-ta4qu09lqtNCyoDAGPbNyCIHfGSSc05cmETBWgZem0qGh6DQqbDBLLptdn2aRVWVy6sBAM_mAS5F00bx1Oh3kTd7zBMTWcsz1SX5x6koG8EdWpHWhtAOUHcf_Jc-OgoYc')"></div>
+<div>
+<h4 class="text-white font-bold text-lg">Alex Richardson</h4>
+<p class="text-slate-300 text-sm italic">"I helped 50+ families this year find their home."</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/10 p-4 rounded-xl text-center">
+<p class="text-white text-2xl font-black">98%</p>
+<p class="text-slate-300 text-xs uppercase font-bold tracking-widest">Success Rate</p>
+</div>
+<div class="bg-white/10 p-4 rounded-xl text-center">
+<p class="text-white text-2xl font-black">15d</p>
+<p class="text-slate-300 text-xs uppercase font-bold tracking-widest">Avg. Sell Time</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<!-- Trusted Agencies -->
+<section class="py-12 border-y border-slate-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<p class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">Trusted by Leading Agencies</p>
+<div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-2 font-black text-xl"><span class="material-symbols-outlined">corporate_fare</span> AGENCY CO.</div>
+<div class="flex items-center gap-2 font-black text-xl"><span class="material-symbols-outlined">apartment</span> ELITE RE</div>
+<div class="flex items-center gap-2 font-black text-xl"><span class="material-symbols-outlined">villa</span> LUXURY PROPS</div>
+<div class="flex items-center gap-2 font-black text-xl"><span class="material-symbols-outlined">house</span> PRIME HOMES</div>
+<div class="flex items-center gap-2 font-black text-xl"><span class="material-symbols-outlined">business</span> METRO REALTY</div>
+</div>
+</div>
+</section><footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<div class="space-y-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl text-primary">domain</span>
+<h2 class="text-xl font-bold text-primary">EstateHub</h2>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">Modern solutions for modern living. We connect property seekers with their perfect future homes across the globe.</p>
+<div class="flex gap-4">
+<a class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+<a class="size-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">call</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6">Quick Links</h4>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Featured Properties</a></li>
+<li><a class="hover:text-primary" href="#">New Developments</a></li>
+<li><a class="hover:text-primary" href="#">Search Map</a></li>
+<li><a class="hover:text-primary" href="#">Investment Guides</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Company</h4>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Our Agents</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Press Center</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Newsletter</h4>
+<p class="text-sm text-slate-500 mb-4">Get the latest property news directly to your inbox.</p>
+<form class="space-y-3">
+<input class="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="w-full bg-primary text-white py-3 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="pt-8 border-t border-slate-100 dark:border-slate-800 text-center text-sm text-slate-400">
+<p>© 2024 EstateHub Real Estate. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('animate-on-scroll');
+            observer.observe(section);
+        });
+    });
+</script></body></html>

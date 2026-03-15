@@ -1,0 +1,188 @@
+import { client } from '../../../../sanity/lib/client';
+import { urlFor } from '../../../../sanity/lib/image';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { MapPin, Bed, Bath, Square, Phone, Mail, Share, Heart } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export const revalidate = 60; // Optional: Revalidate every 60 seconds
+
+export default async function PropertyDetailsPage({ params }: { params: { id: string } }) {
+  // Await params resolving in Next.js 15+ App Router
+  const resolvedParams = await Promise.resolve(params);
+  const propertyId = resolvedParams.id;
+
+  const query = `*[_type == "property" && _id == $id][0]{
+    _id,
+    title,
+    price,
+    location,
+    description,
+    bedrooms,
+    bathrooms,
+    size,
+    images,
+    agent->{
+      name,
+      email,
+      phone,
+      photo
+    }
+  }`;
+
+  const property = await client.fetch(query, { id: propertyId });
+
+  if (!property) {
+    notFound();
+  }
+
+  return (
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-8">
+        
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-4 text-left">
+            <h1 className="text-3xl md:text-5xl font-black">{property.title}</h1>
+            <p className="text-slate-500 flex items-center gap-2 text-lg">
+              <MapPin className="w-5 h-5 text-primary" /> {property.location}
+            </p>
+          </div>
+          <div className="flex flex-col items-end gap-4">
+            <span className="text-4xl font-black text-primary">${property.price?.toLocaleString()}</span>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" className="font-bold border-2"><Share className="w-4 h-4 mr-2"/> Share</Button>
+              <Button variant="outline" size="sm" className="font-bold border-2"><Heart className="w-4 h-4 mr-2"/> Save</Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Image Gallery */}
+        {property.images && property.images.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 h-[500px] md:h-[600px]">
+            <div className="md:col-span-2 h-full relative rounded-2xl overflow-hidden group">
+              <Image 
+                src={urlFor(property.images[0]).url()} 
+                alt="Main Property Image" 
+                fill 
+                className="object-cover group-hover:scale-105 transition-transform duration-700" 
+              />
+            </div>
+            
+            <div className="md:col-span-2 grid grid-cols-2 grid-rows-2 gap-4 h-full">
+              {property.images.slice(1, 4).map((img: any, idx: number) => (
+                <div key={idx} className="relative rounded-2xl overflow-hidden group">
+                  <Image 
+                    src={urlFor(img).url()} 
+                    alt={`Gallery Image ${idx + 1}`} 
+                    fill 
+                    className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                  />
+                </div>
+              ))}
+              {property.images.length > 4 && (
+                <div className="relative rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 flex items-center justify-center cursor-pointer hover:bg-slate-300 transition-colors">
+                  <span className="font-bold text-lg">+{property.images.length - 4} Photos</span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Content Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-12">
+            
+            {/* Specs */}
+            <div className="flex flex-wrap items-center gap-8 py-6 border-y border-border">
+              <div className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                <Bed className="w-8 h-8 text-primary" />
+                <span className="text-xl font-bold">{property.bedrooms} Beds</span>
+              </div>
+              <div className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                <Bath className="w-8 h-8 text-primary" />
+                <span className="text-xl font-bold">{property.bathrooms} Baths</span>
+              </div>
+              <div className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                <Square className="w-8 h-8 text-primary" />
+                <span className="text-xl font-bold">{property.size || 'N/A'}</span>
+              </div>
+            </div>
+
+            {/* Description */}
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">About this home</h3>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg whitespace-pre-line">
+                {property.description}
+              </p>
+            </div>
+
+            {/* Location Map Placeholder */}
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">Location</h3>
+              <div className="w-full h-64 bg-slate-200 dark:bg-slate-800 rounded-2xl flex items-center justify-center border border-slate-300 dark:border-slate-700 relative overflow-hidden">
+                <MapPin className="w-12 h-12 text-slate-400 absolute z-10" />
+                <div className="absolute inset-0 bg-slate-300 dark:bg-slate-700 opacity-30 object-cover blur-[2px]"></div>
+                <p className="z-10 mt-16 font-bold text-slate-500">Interactive Map Component</p>
+              </div>
+            </div>
+
+            {/* Similar Properties Placeholder */}
+            <div className="space-y-4 pt-8 border-t border-border">
+              <h3 className="text-2xl font-bold">Similar Properties</h3>
+              <div className="p-8 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-border border-dashed text-center text-slate-500">
+                Similar properties will be loaded here component...
+              </div>
+            </div>
+
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-6">
+            {property.agent ? (
+              <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-border sticky top-24">
+                <h3 className="font-bold text-xl mb-6">Contact Agent</h3>
+                <div className="flex items-center gap-4 mb-6">
+                  {property.agent.photo && (
+                    <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0 border-2 border-primary">
+                      <Image 
+                        src={urlFor(property.agent.photo).url()} 
+                        alt={property.agent.name || "Agent"} 
+                        fill 
+                        className="object-cover" 
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <h4 className="font-bold text-lg">{property.agent.name}</h4>
+                    {property.agent.phone && (
+                      <p className="text-slate-500 text-sm flex items-center gap-1 mt-1">
+                        <Phone className="w-4 h-4 text-primary"/> {property.agent.phone}
+                      </p>
+                    )}
+                    {property.agent.email && (
+                      <p className="text-slate-500 text-sm flex items-center gap-1 mt-1">
+                        <Mail className="w-4 h-4 text-primary"/> {property.agent.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <Button className="w-full h-12 font-bold text-lg">Message Agent</Button>
+                  <Button variant="outline" className="w-full h-12 font-bold border-2">Request Tour</Button>
+                </div>
+              </div>
+            ) : (
+                <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-border sticky top-24 text-center text-slate-500">
+                    No agent assigned to this property.
+                </div>
+            )}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
