@@ -1,29 +1,62 @@
-import { PropertyCard, Property } from '@/components/PropertyCard';
+'use client';
 
-const DUMMY_PROPERTIES: Property[] = [
-  { _id: '1', title: 'Horizon Peak Villa', price: 1250000, location: 'Beverly Hills', bedrooms: 4, bathrooms: 3, size: '3,200 sqft', imageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80' },
-  { _id: '2', title: 'Azure Bay Mansion', price: 4890000, location: 'Malibu', bedrooms: 6, bathrooms: 5, size: '5,450 sqft', imageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80' },
-];
+import { useEffect, useState } from 'react';
+import { useFavorites } from '@/context/FavoritesContext';
+import { getFavorites } from '@/app/actions/getFavorites';
+import { PropertyCard, Property } from '@/components/PropertyCard';
+import { HeartCrack } from 'lucide-react';
 
 export default function FavoritesPage() {
+  const { favorites } = useFavorites();
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchSavedProperties = async () => {
+      setLoading(true);
+      if (favorites.length > 0) {
+        const data = await getFavorites(favorites);
+        setProperties(data);
+      } else {
+        setProperties([]);
+      }
+      setLoading(false);
+    };
+
+    fetchSavedProperties();
+  }, [favorites]); // Refetch if favorites change (optional depending on UX preference)
+
   return (
     <div className="bg-slate-50 dark:bg-slate-950 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-black">Your Favorites</h1>
-          <p className="text-slate-500">Properties you have saved for later.</p>
+          <h1 className="text-3xl font-black mb-2">Mes Favoris</h1>
+          <p className="text-slate-500">
+            {favorites.length} {favorites.length === 1 ? 'bien enregistré' : 'biens enregistrés'}
+          </p>
         </div>
 
-        {DUMMY_PROPERTIES.length > 0 ? (
+        {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {DUMMY_PROPERTIES.map(prop => (
+            {[1, 2, 3].map((_, i) => (
+              <div key={i} className="bg-slate-200 dark:bg-slate-800 animate-pulse rounded-2xl aspect-[4/3] w-full" />
+            ))}
+          </div>
+        ) : properties.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {properties.map(prop => (
               <PropertyCard key={prop._id} property={prop} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-3xl border border-border">
-            <h2 className="text-2xl font-bold mb-2">No favorites yet</h2>
-            <p className="text-slate-500">Start exploring and save your favorite properties.</p>
+          <div className="flex flex-col items-center justify-center py-24 text-center bg-white dark:bg-slate-900 rounded-3xl border border-border shadow-sm">
+            <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6">
+              <HeartCrack className="w-10 h-10 text-slate-400" />
+            </div>
+            <h3 className="text-2xl font-bold mb-2">Vous n'avez pas encore de favoris.</h3>
+            <p className="text-slate-500 max-w-md mx-auto">
+              Parcourez nos annonces et cliquez sur le cœur pour enregistrer les propriétés que vous aimez afin de les retrouver facilement ici.
+            </p>
           </div>
         )}
       </div>

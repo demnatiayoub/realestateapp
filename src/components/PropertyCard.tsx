@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, MapPin, Bed, Bath, Square } from 'lucide-react';
 import { Button } from './ui/button';
+import { FavoriteButton } from './FavoriteButton';
 
 export interface Property {
   _id: string;
@@ -28,16 +29,14 @@ export function PropertyCard({ property }: { property: Property }) {
         />
         {property.isNew ? (
           <div className="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-            NEW LISTING
+            NOUVEAU
           </div>
         ) : (
           <div className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
-            FOR SALE
+            À VENDRE
           </div>
         )}
-        <Button variant="secondary" size="icon" className="absolute top-4 right-4 bg-white/50 backdrop-blur-md rounded-full hover:bg-white/70 transition-colors">
-          <Heart className="w-5 h-5 text-slate-700" />
-        </Button>
+        <FavoriteButton propertyId={property._id} />
       </div>
       
       <div className="p-6 space-y-4">
@@ -53,15 +52,15 @@ export function PropertyCard({ property }: { property: Property }) {
         <div className="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
             <Bed className="w-4 h-4" />
-            <span className="text-sm font-semibold">{property.bedrooms} Beds</span>
+            <span className="text-sm font-semibold">{property.bedrooms} Chambres</span>
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
             <Bath className="w-4 h-4" />
-            <span className="text-sm font-semibold">{property.bathrooms} Baths</span>
+            <span className="text-sm font-semibold">{property.bathrooms} Salles de bain</span>
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
             <Square className="w-4 h-4" />
-            <span className="text-sm font-semibold">{property.size}</span>
+            <span className="text-sm font-semibold">{property.size} m²</span>
           </div>
         </div>
       </div>
